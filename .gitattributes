@@ -1,0 +1,2 @@
+# Language stats: notebooks are paired with .py files, count those instead
+*.ipynb linguist-documentation
