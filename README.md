@@ -1,8 +1,10 @@
-# wasap_group_analyzer
+# WhatsApp group chat analyzer
 
 <a target="_blank" href="https://cookiecutter-data-science.drivendata.org/">
     <img src="https://img.shields.io/badge/CCDS-Project%20template-328F97?logo=cookiecutter" />
 </a>
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
 Análisis de un grupo de WhatsApp exportado desde el celular. Un pipeline de jobs toma el
 zip exportado, lo anonimiza y genera conjuntos de datos *tidy* en `data/processed/`.
@@ -12,6 +14,20 @@ cuándo, con qué palabras, emojis y stickers.
 Los datos del chat son privados: `data/` nunca se sube a git (solo su estructura de
 carpetas) y los notebooks publicados solo muestran nombres anonimizados.
 
+
+> **In English:** a privacy-first pipeline for analyzing an exported WhatsApp group chat. Jobs ingest the
+> export, replace every real name with a salted hash and an animal alias, and build tidy datasets
+> (messages, tokens, emojis) with generated data dictionaries. A leak-check job fails if any real name
+> reaches anything publishable. Marimo notebooks with DuckDB and spaCy then answer who writes the most,
+> when, and with which words, emojis and stickers.
+
+**Lo más interesante del proyecto:**
+- **Privacidad primero:** ids con hash y sal, enmascarado de nombres, menciones, URLs, correos y números,
+  y `make leak-check`, que falla si un nombre real llega a algo publicable.
+- **Datos tidy documentados:** cada conjunto trae su diccionario de datos generado con DuckDB.
+- **Pruebas con datos sintéticos:** la suite nunca usa mensajes reales.
+
+**Stack:** Python · uv · DuckDB · spaCy · marimo · pytest · ruff
 
 [***Libreta con Resultados***](https://github.com/enriquegiottonini/wasap-group-chat-analyzer/blob/main/notebooks/02_eda_silver.ipynb)
 
@@ -142,3 +158,7 @@ wasap_group_analyzer/
 tests/                     <- pruebas con datos sintéticos (nunca mensajes reales)
 logs/                      <- logs de los jobs
 ```
+
+## Licencia
+
+El código de este repositorio usa la licencia [GPL-3.0](LICENSE).
